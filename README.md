@@ -22,6 +22,8 @@ No real organization's data or personal information is published here. Do not us
 | B02 | [Light information gathering (headers, robots.txt, whatweb)](bwapp-02-info-gathering/) | ✅ Done |
 | B03 | [Port scanning (nmap)](bwapp-03-nmap/) | ✅ Done |
 | B04 | [Enumeration (gobuster)](bwapp-04-enumeration/) | ✅ Done |
+| B05 | [Web vuln scanning (Nikto)](bwapp-05-nikto/) | ✅ Done |
+| B06 | [**Findings report (capstone)**](bwapp-06-report/recon-report.md) | ✅ Done |
 
 ## Key findings so far (bWAPP)
 
@@ -58,6 +60,11 @@ bwapp-recon-playbook/
 ├── bwapp-04-enumeration/    # directory & file discovery (gobuster)
 │   ├── notes.md
 │   └── img/
+├── bwapp-05-nikto/          # automated web vuln scan (nikto)
+│   ├── notes.md
+│   └── img/
+├── bwapp-06-report/         # consolidated recon findings report
+│   └── recon-report.md
 └── raw/                     # raw tool output — git-ignored, never pushed
 ```
 
@@ -74,7 +81,7 @@ Each topic folder answers three questions:
 - bWAPP (Docker) for web labs
 - Python 3 for custom scripts
 
-**Tools used so far:** `docker`, `curl`, `whatweb`, `nmap`, `searchsploit`, `ss`, `gobuster`
+**Tools used so far:** `docker`, `curl`, `whatweb`, `nmap`, `searchsploit`, `ss`, `gobuster`, `nikto`
 
 ## Author
 
