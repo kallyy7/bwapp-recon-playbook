@@ -24,6 +24,7 @@ No real organization's data or personal information is published here. Do not us
 | B04 | [Enumeration (gobuster)](bwapp-04-enumeration/) | ✅ Done |
 | B05 | [Web vuln scanning (Nikto)](bwapp-05-nikto/) | ✅ Done |
 | B06 | [**Findings report (capstone)**](bwapp-06-report/recon-report.md) | ✅ Done |
+| B07 | [Authenticated reconnaissance](bwapp-07-authenticated-recon/) | ✅ Done |
 
 ## Key findings so far (bWAPP)
 
