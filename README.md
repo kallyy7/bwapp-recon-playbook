@@ -33,21 +33,44 @@ No real organization's data or personal information is published here. Do not us
 
 | # | Topic | Status |
 |---|-------|--------|
-| B01 | [Lab environment (Docker, ports, interfaces)](bwapp-01-environment/) | 🟡 In progress |
-| B02 | [Light information gathering (headers, robots.txt, whatweb)](bwapp-02-info-gathering/) | 🟡 In progress |
-| B03 | [Port scanning (nmap)](bwapp-03-nmap/) | 🟡 In progress |
+| B01 | [Lab environment (Docker, ports, interfaces)](bwapp-01-environment/) | ✅ Done |
+| B02 | [Light information gathering (headers, robots.txt, whatweb)](bwapp-02-info-gathering/) | ✅ Done |
+| B03 | [Port scanning (nmap)](bwapp-03-nmap/) | ✅ Done |
 | B04 | Enumeration (directories, versions, services) | ⬜ Planned |
+
+## Key findings so far (bWAPP)
+
+A summary of what passive/light recon revealed before any exploitation:
+
+| Finding | Where | Impact |
+|---------|-------|--------|
+| End-of-life stack: Apache 2.4.7, PHP 5.5.9, MySQL 5.5, Ubuntu 14.04 | headers, whatweb, nmap | Version disclosure → known-CVE lookup |
+| Directory listing enabled on `/passwords/`, `/documents/`, `/images/` | robots.txt → browser | Exposes files never meant to be browsed |
+| Unauthenticated admin page with static credentials | `/admin/` | Broken access control |
+| Backup config files readable as plain text | `/passwords/*.bak` | Leaked DB credentials |
+| Credential reuse between app users and databases | heroes.xml ↔ `.bak` files | One leak compromises multiple systems |
+| MySQL reachable on the Docker network (not just localhost) | nmap (container IP) | "Not published" ≠ "not reachable" |
+
+> All findings are from bWAPP, an intentionally vulnerable app. Credentials are redacted in the notes; raw tool output is kept out of version control (see `.gitignore`).
 
 ## Structure
 
 ```
 bwapp-recon-playbook/
 ├── README.md
-├── 01-whois-dns/
-│   └── notes.md        # theory, commands, findings, takeaways
-├── 02-subdomains/
-├── ...
-└── scripts/            # my own Python tooling
+├── .gitignore               # keeps secrets & raw output out of git
+├── 01-whois-dns/            # passive recon (template, in progress)
+│   └── notes.md
+├── bwapp-01-environment/    # Docker, ports, interfaces
+│   ├── notes.md
+│   └── img/
+├── bwapp-02-info-gathering/ # headers, robots.txt, whatweb, dir listing
+│   ├── notes.md
+│   └── img/
+├── bwapp-03-nmap/           # port scanning
+│   ├── notes.md
+│   └── img/
+└── raw/                     # raw tool output — git-ignored, never pushed
 ```
 
 Each topic folder answers three questions:
@@ -62,6 +85,8 @@ Each topic folder answers three questions:
 - macOS host — for notes and Git
 - bWAPP (Docker) for web labs
 - Python 3 for custom scripts
+
+**Tools used so far:** `docker`, `curl`, `whatweb`, `nmap`, `searchsploit`, `ss`
 
 ## Author
 

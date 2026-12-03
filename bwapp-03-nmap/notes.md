@@ -93,13 +93,7 @@ Takeaway: "not published" is not the same as "not reachable" — it depends on w
 
 ---
 
-## 5. Open questions / next steps
-
-- [x] Which process owns 5432 and 46511? → postgres (Metasploit DB) and containerd, both bound to 127.0.0.1 only
-- [x] Scan 2: container IP — 80 + MySQL 3306 (bound to all interfaces inside the container)
-- [ ] `nmap -6 -sV -p- ::1` — anything different over IPv6?
-
-## 6. Identifying the extra ports (5432, 46511)
+## 5. Identifying the extra ports (5432, 46511)
 
 Raw output: `raw/ss-ports.txt`.
 
@@ -115,3 +109,9 @@ Raw output: `raw/ss-ports.txt`.
 | 46511 | `containerd` | Docker's own internal component, bound to `127.0.0.1` only. A random high port used internally to manage containers — not a real "service". |
 
 **Why nmap saw them anyway:** we scanned `localhost` / `127.0.0.1`, which is exactly the interface these two bind to. A scan from another machine on the network would **not** see them. This confirms the earlier lesson: scanning `localhost` scans the whole host, and the binding address decides who can reach a port.
+
+## 6. Open questions / next steps
+
+- [x] Which process owns 5432 and 46511? → postgres (Metasploit DB) and containerd, both bound to 127.0.0.1 only
+- [x] Scan 2: container IP — 80 + MySQL 3306 (bound to all interfaces inside the container)
+- [ ] `nmap -6 -sV -p- ::1` — anything different over IPv6?
