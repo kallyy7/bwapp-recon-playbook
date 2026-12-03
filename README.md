@@ -21,7 +21,7 @@ No real organization's data or personal information is published here. Do not us
 | B01 | [Lab environment (Docker, ports, interfaces)](bwapp-01-environment/) | ✅ Done |
 | B02 | [Light information gathering (headers, robots.txt, whatweb)](bwapp-02-info-gathering/) | ✅ Done |
 | B03 | [Port scanning (nmap)](bwapp-03-nmap/) | ✅ Done |
-| B04 | Enumeration (directories, versions, services) | ⬜ Planned |
+| B04 | [Enumeration (gobuster)](bwapp-04-enumeration/) | ✅ Done |
 
 ## Key findings so far (bWAPP)
 
@@ -32,7 +32,9 @@ A summary of what passive/light recon revealed before any exploitation:
 | End-of-life stack: Apache 2.4.7, PHP 5.5.9, MySQL 5.5, Ubuntu 14.04 | headers, whatweb, nmap | Version disclosure → known-CVE lookup |
 | Directory listing enabled on `/passwords/`, `/documents/`, `/images/` | robots.txt → browser | Exposes files never meant to be browsed |
 | Unauthenticated admin page with static credentials | `/admin/` | Broken access control |
-| Backup config files readable as plain text | `/passwords/*.bak` | Leaked DB credentials |
+| Backup config files readable as plain text | `/passwords/*.bak`, `portal.bak` | Leaked DB credentials & source code |
+| **Entire database downloadable** | `/db/bwapp.sqlite` | Full data store exposed in one file |
+| `phpinfo.php` exposed | root | OS, paths, env vars, session cookies |
 | Credential reuse between app users and databases | heroes.xml ↔ `.bak` files | One leak compromises multiple systems |
 | MySQL reachable on the Docker network (not just localhost) | nmap (container IP) | "Not published" ≠ "not reachable" |
 
@@ -53,6 +55,9 @@ bwapp-recon-playbook/
 ├── bwapp-03-nmap/           # port scanning
 │   ├── notes.md
 │   └── img/
+├── bwapp-04-enumeration/    # directory & file discovery (gobuster)
+│   ├── notes.md
+│   └── img/
 └── raw/                     # raw tool output — git-ignored, never pushed
 ```
 
@@ -69,7 +74,7 @@ Each topic folder answers three questions:
 - bWAPP (Docker) for web labs
 - Python 3 for custom scripts
 
-**Tools used so far:** `docker`, `curl`, `whatweb`, `nmap`, `searchsploit`, `ss`
+**Tools used so far:** `docker`, `curl`, `whatweb`, `nmap`, `searchsploit`, `ss`, `gobuster`
 
 ## Author
 
