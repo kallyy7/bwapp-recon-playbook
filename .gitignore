@@ -1,0 +1,29 @@
+# --- Secrets: API keys (Shodan, Censys, etc.) ---
+.env
+*.env
+secrets.*
+config.local.*
+*apikey*
+*api_key*
+
+# --- Raw tool output (may contain personal data) ---
+# Commit only cleaned-up findings inside notes.md
+raw/
+output/
+*.raw.txt
+theharvester_*
+*.xml
+*.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
