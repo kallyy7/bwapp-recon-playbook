@@ -9,8 +9,8 @@ This repository is part of my learning path alongside my Master's in Cybersecuri
 This repository is for **educational purposes only**.
 All techniques were applied exclusively to:
 
-- targets intentionally built for practice (e.g. `zonetransfer.me`),
-- my own home lab (Kali Linux + bWAPP in Docker),
+- my own home lab (Kali Linux + bWAPP in Docker) — the focus of this project,
+- public targets built specifically for practice (e.g. `zonetransfer.me`, used only in the passive-recon module),
 - or systems I have explicit permission to test.
 
 No real organization's data or personal information is published here. Do not use these techniques against systems you are not authorized to assess.
